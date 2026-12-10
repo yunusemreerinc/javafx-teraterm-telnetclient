@@ -1,3 +1,13 @@
+# Maven build output
+/target/
+
+# Generated application bundles and bundled runtimes
+/dist/
+
+# IntelliJ IDEA local project files
+/.idea/
+*.iml
+
 # Compiled class file
 *.class
 
