@@ -1,0 +1,6 @@
+.root { -fx-font-family: "Segoe UI", sans-serif; -fx-font-size: 13px; -fx-base: #202c3a; -fx-background: #182330; -fx-control-inner-background: #111d2a; -fx-accent: #56b6c2; }
+.label { -fx-text-fill: #d6deeb; }
+.text-input { -fx-prompt-text-fill: #a9b9cb; }
+.button { -fx-background-radius: 5; -fx-padding: 7 12; -fx-cursor: hand; }
+.text-field, .combo-box { -fx-background-radius: 5; }
+.tool-bar { -fx-background-color: transparent; -fx-padding: 0; }
