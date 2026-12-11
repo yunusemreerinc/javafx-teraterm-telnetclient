@@ -28,10 +28,20 @@ Extract `dist/JavaFXTerminal-windows.zip` and double-click `JavaFXTerminal.exe` 
 To rebuild the bundle on Windows after downloading Maven dependencies:
 
 ```powershell
+.\packaging\build-windows.ps1
+```
+
+The script uses `JAVA_HOME` when set. Otherwise it looks for a JavaFX-enabled JDK 8 through `javac` on PATH and common installation folders under Program Files. You can also specify the JDK explicitly:
+
+```powershell
 .\packaging\build-windows.ps1 -JavaHome 'C:\Program Files\Java\jdk1.8.0_321'
 ```
 
-The script compiles the Java sources and a Windows launcher, bundles the specified JDK's JavaFX-enabled JRE, and creates the ZIP. Rename or remove previous generated output in `dist` before rebuilding. The executable is unsigned. The bundled runtime's architecture determines which Windows computers it supports. Runtime license notices are retained; check the selected runtime's redistribution terms before distributing the bundle publicly.
+The script works from any current directory. It compiles the Java sources and a Windows launcher, bundles the selected JDK's JavaFX-enabled JRE, and creates the ZIP. Rebuilding replaces the generated bundle and ZIP in `dist` after the new package is complete. The previous package is retained under `target/windows-package-<id>/previous`; a failed compilation or ZIP creation leaves the current package in place. Close the application before rebuilding so Windows can move its files.
+
+If PowerShell blocks script execution, run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\packaging\build-windows.ps1` from the project folder. This changes the policy only for that PowerShell process.
+
+The executable is unsigned. The bundled runtime's architecture determines which Windows computers it supports. Runtime license notices are retained; check the selected runtime's redistribution terms before distributing the bundle publicly.
 
 ## Connect
 
@@ -56,7 +66,7 @@ For an otherwise idle connection, a rough failure-time estimate is `idle + retry
 
 The separate, read-only **TCP keepalive status** text area reports the selected timings and verified count, for example `TCP keepalive configured successfully (idle 15 s, retry 3 s, probes 3).` **This is configuration success, not a successful probe.** Windows does not provide individual probe result callbacks through this API, so the app does not print periodic success messages. The area also shows configuration errors, connection failures, remote closure, and manual disconnection. Connection errors are reported with their actual message and are not automatically attributed to a keepalive timeout. If the requested native configuration is unavailable, the connection attempt fails with a clear error. These results clear for each new connection and retain the latest 100,000 characters. Both keepalive checkboxes are locked during a connection and apply to the next connection.
 
-Arrow keys, Home/End, Insert/Delete, Page Up/Down, F1–F12 and Ctrl combinations are sent to the remote session, except the local scrollback, selection, and paste shortcuts. The **Backspace** selector chooses Ctrl+H (`0x08`, the Telnet default) or DEL (`0x7F`, the SSH default). Change it if the connected device expects the other code; it applies immediately. The device controls line editing and echoes the resulting cursor movement or erased characters back to the terminal. Ctrl+C interrupts the remote command. Ctrl+Shift+C copies selected text or the visible page. **Ctrl+V**, **Ctrl+Shift+V**, the toolbar **Paste** button, and right-click **Paste** paste clipboard text into the terminal. The context-menu item is disabled when the clipboard has no text. Paste sends clipboard text immediately, including newlines. Start log records received UTF-8 output, including escape sequences, to a selected file. Disconnect or close the window to end the session.
+Arrow keys, Home/End, Insert/Delete, Page Up/Down, F1–F12 and Ctrl combinations are sent to the remote session, except the local scrollback and selection shortcuts listed above. The **Backspace** selector chooses Ctrl+H (`0x08`, the Telnet default) or DEL (`0x7F`, the SSH default). Change it if the connected device expects the other code; it applies immediately. The device controls line editing and echoes the resulting cursor movement or erased characters back to the terminal. Ctrl+C interrupts the remote command. Ctrl+Shift+C copies selected text or the visible page; Ctrl+Shift+V pastes. Paste sends clipboard text immediately, including newlines. Start log records received UTF-8 output, including escape sequences, to a selected file. Disconnect or close the window to end the session.
 
 ## Connection classes
 
