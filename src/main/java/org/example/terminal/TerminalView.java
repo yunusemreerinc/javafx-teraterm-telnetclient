@@ -44,11 +44,12 @@ public final class TerminalView extends Region {
         getChildren().addAll(canvas, scrollBar); setFocusTraversable(true);
         canvas.setId("terminalCanvas");
         canvas.setCursor(Cursor.TEXT);
-        MenuItem copyItem = new MenuItem("Copy"), selectAllItem = new MenuItem("Select All");
-        copyItem.setOnAction(e -> copy()); selectAllItem.setOnAction(e -> selectAll());
-        selectionMenu.getItems().addAll(copyItem, selectAllItem);
+        MenuItem copyItem = new MenuItem("Copy"), pasteItem = new MenuItem("Paste"), selectAllItem = new MenuItem("Select All");
+        copyItem.setOnAction(e -> copy()); pasteItem.setOnAction(e -> paste()); selectAllItem.setOnAction(e -> selectAll());
+        selectionMenu.getItems().addAll(copyItem, pasteItem, selectAllItem);
         canvas.setOnContextMenuRequested(e -> {
-            stopSelectionDrag();
+            stopSelectionDrag(); requestFocus();
+            pasteItem.setDisable(!Clipboard.getSystemClipboard().hasString());
             selectionMenu.show(canvas, e.getScreenX(), e.getScreenY());
             e.consume();
         });
@@ -100,10 +101,12 @@ public final class TerminalView extends Region {
                 screen.scrollToOffset(e.getCode() == KeyCode.HOME ? screen.scrollbackSize() : 0);
                 updateScrollBar(); render(); e.consume(); return;
             }
+            if (e.isControlDown() && !e.isAltDown() && e.getCode() == KeyCode.V) {
+                paste(); e.consume(); return;
+            }
             String data = null;
             if (e.isControlDown() && e.isShiftDown()) {
                 if (e.getCode() == KeyCode.C) copy();
-                if (e.getCode() == KeyCode.V) paste();
                 if (e.getCode() == KeyCode.A) selectAll();
                 e.consume(); return;
             }
